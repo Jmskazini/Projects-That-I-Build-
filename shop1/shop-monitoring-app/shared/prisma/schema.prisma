@@ -1,0 +1,46 @@
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String   // e.g., 'admin', 'attendant'
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Stock {
+  id          Int      @id @default(autoincrement())
+  name        String
+  quantity    Int
+  price       Float
+  sectionId   Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  section     Section  @relation(fields: [sectionId], references: [id])
+}
+
+model Sale {
+  id          Int      @id @default(autoincrement())
+  stockId     Int
+  quantity    Int
+  totalPrice  Float
+  createdAt   DateTime @default(now())
+
+  stock       Stock    @relation(fields: [stockId], references: [id])
+}
+
+model Section {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  stocks      Stock[]
+}
+
+model DailyEntry {
+  id          Int      @id @default(autoincrement())
+  date        DateTime @default(now())
+  totalSales  Float
+  totalStock  Int
+}
